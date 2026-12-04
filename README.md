@@ -185,6 +185,10 @@ import { shadows, glassEffect } from 'theme-ceicol';
 
 **Sombras (`shadows`):** `sm` · `md` · `lg` · `premium` · `glow` (halo turquesa) · `glowTech` (glow cian brillante)
 
+Son **sombras crudas**: valores fijos de claro, para efectos de marca puntuales. **Para una superficie de UI usa el rol**, `var(--cei-elevation-1)` · `-2` · `-3`, que voltea con el tema: en oscuro la cruda no se ve.
+
+**Las superficies de MUI ya usan los roles.** La elevación de un `Paper` va al rol que le toca por su función: de 1 a 3, reposo (`Paper`, `Card`, `Accordion`); de 4 a 12, flotante (`AppBar`, `Snackbar`, `Menu`, `Popover`, `Select`); de 13 a 24, overlay (`Drawer`, `Dialog`). En oscuro el tema quita además el degradado blanco con el que MUI aclara cada `Paper` según su elevación: la superficie es la de su token (`--cei-bg-raised`) y la elevación la dan la sombra y el borde.
+
 **Glassmorphism:** para superficies translúcidas que se **adaptan al tema** usa los roles `--cei-bg-glass*` o el primitivo `.cei-glass` (ver la sección [Temas](#temas-claro--oscuro-capa-semántica)). El helper JS `glassEffect` (estático) se mantiene para casos legacy.
 
 ```tsx

@@ -15,10 +15,11 @@ import {
   createTheme,
   ThemeOptions,
   Shadows,
+  type Overlays,
 } from '@mui/material/styles';
 import { brandColors } from './tokens/colors';
 import { typography, fontFamilies, fontSizes } from './tokens/typography';
-import { customShadowsArray, shadows, glassEffect } from './tokens/shadows';
+import { customShadowsArray, elevationRoles, shadows, glassEffect } from './tokens/shadows';
 import { borderRadius, spacingConstants } from './tokens/layout';
 import { transitionStyles, animations } from './tokens/animations';
 import { gaiaCompatTypography } from './compat';
@@ -82,7 +83,7 @@ const createMapButtonVariant = (
         fontFamily: fontFamilies.body,
         fontSize: '14px',
         fontWeight: 500,
-        boxShadow: shadows.sm,
+        boxShadow: elevationRoles.resting,
         zIndex: 10,
         opacity: 0,
         transform: 'translateY(-100%) translateX(-10px)',
@@ -104,7 +105,7 @@ const createMapButtonVariant = (
         transition: anim,
       },
       '&:hover': {
-        boxShadow: shadows.sm,
+        boxShadow: elevationRoles.resting,
         background: radial,
         border: '1px solid transparent',
         '&::after': { opacity: 1, transform: 'translateY(-100%) translateX(0)' },
@@ -342,13 +343,18 @@ const darkPalette = {
   divider: 'rgba(255, 255, 255, 0.12)',
 };
 
+// En oscuro MUI aclara cada Paper con un degradado blanco según su elevación (del
+// 5 % al 16,5 %). El DS no lo quiere: la superficie es la de su token
+// (--cei-bg-raised) y la elevación la dan su sombra y su borde.
+const darkOverlays = Array<string>(25).fill('none') as Overlays;
+
 const themeOptions: ThemeOptions = {
   // MUI 9: variables CSS + esquemas claro/oscuro. El dark se activa con el
   // MISMO atributo data-theme que usa la capa CSS de CEICOL.
   cssVariables: { colorSchemeSelector: '[data-theme="%s"]' },
   colorSchemes: {
     light: { palette: lightPalette },
-    dark: { palette: darkPalette },
+    dark: { palette: darkPalette, overlays: darkOverlays },
   },
 
   // API principal (variantes h1–h4, body1…) + variantes COMPAT de Gaia
@@ -461,7 +467,7 @@ const themeOptions: ThemeOptions = {
             color: `var(--cei-fg-strong, ${brandColors.text.heading})`,
             ...disabledAs(`var(--cei-fg-strong, ${brandColors.text.heading})`),
             border: `1px solid var(--cei-line, ${brandColors.border.light})`,
-            boxShadow: shadows.sm,
+            boxShadow: elevationRoles.resting,
             '&:hover': {
               backgroundColor: `var(--cei-bg-sunken, ${brandColors.background.subtle})`,
               borderColor: `var(--cei-line-strong, ${brandColors.border.medium})`,
@@ -535,7 +541,7 @@ const themeOptions: ThemeOptions = {
             color: `var(--cei-brand, ${brandColors.primary.main})`,
             ...disabledAs(`var(--cei-brand, ${brandColors.primary.main})`),
             border: '1px solid transparent',
-            '&:hover': { boxShadow: shadows.sm },
+            '&:hover': { boxShadow: elevationRoles.resting },
             '&:active, &.Mui-active, &[aria-pressed="true"]': {
               ...glassEffect,
               color: `var(--cei-brand, ${brandColors.primary.main})`,
@@ -555,7 +561,7 @@ const themeOptions: ThemeOptions = {
             color: `var(--cei-brand, ${brandColors.primary.main})`,
             ...disabledAs(`var(--cei-brand, ${brandColors.primary.main})`),
             border: `1px solid var(--cei-brand, ${brandColors.primary.main})`,
-            '&:hover': { boxShadow: shadows.sm, borderColor: 'transparent' },
+            '&:hover': { boxShadow: elevationRoles.resting, borderColor: 'transparent' },
             '&:active, &.Mui-active, &[aria-pressed="true"]': {
               backgroundColor: `var(--cei-primary, ${brandColors.primary.main})`,
               color: brandColors.text.white,
@@ -591,7 +597,7 @@ const themeOptions: ThemeOptions = {
             ...disabledAs(`var(--cei-fg-strong, ${brandColors.text.heading})`),
             border: `1px solid var(--cei-line, ${brandColors.border.light})`,
             borderRadius: borderRadius.md,
-            boxShadow: shadows.sm,
+            boxShadow: elevationRoles.resting,
             '&:hover': {
               backgroundColor: `var(--cei-bg-sunken, ${brandColors.background.subtle})`,
               borderColor: `var(--cei-line-strong, ${brandColors.border.medium})`,
@@ -611,7 +617,7 @@ const themeOptions: ThemeOptions = {
             color: brandColors.primary.main,
             ...disabledAs(brandColors.primary.main),
             border: '1px solid transparent',
-            '&:hover': { boxShadow: shadows.sm },
+            '&:hover': { boxShadow: elevationRoles.resting },
             '&:active, &.Mui-active, &[aria-pressed="true"]': {
               ...glassEffect,
               color: brandColors.primary.main,
@@ -631,7 +637,7 @@ const themeOptions: ThemeOptions = {
             color: brandColors.primary.main,
             ...disabledAs(brandColors.primary.main),
             border: `1px solid ${brandColors.primary.main}`,
-            '&:hover': { boxShadow: shadows.sm, borderColor: 'transparent' },
+            '&:hover': { boxShadow: elevationRoles.resting, borderColor: 'transparent' },
             '&:active, &.Mui-active, &[aria-pressed="true"]': {
               backgroundColor: brandColors.primary.main,
               color: brandColors.text.white,
@@ -689,7 +695,7 @@ const themeOptions: ThemeOptions = {
             '&:hover': {
               backgroundColor: `var(--cei-bg-raised, ${brandColors.background.paper})`,
               color: `var(--cei-brand, ${brandColors.primary.main})`,
-              boxShadow: shadows.sm,
+              boxShadow: elevationRoles.resting,
               borderColor: 'transparent',
             },
             '&:active, &.Mui-active, &[aria-pressed="true"]': {
@@ -706,7 +712,7 @@ const themeOptions: ThemeOptions = {
             '&:hover': {
               backgroundColor: `var(--cei-bg-raised, ${brandColors.background.paper})`,
               color: `var(--cei-brand, ${brandColors.primary.main})`,
-              boxShadow: shadows.sm,
+              boxShadow: elevationRoles.resting,
             },
             '&:active, &.Mui-active, &[aria-pressed="true"]': {
               ...glassEffect,
@@ -807,10 +813,10 @@ const themeOptions: ThemeOptions = {
       variants: createChipVariants(),
     },
 
-    // Dialog / Modal — radio y sombra premium (paper hereda background.paper → rol)
+    // Dialog / Modal — radio y el rol de overlay (paper hereda background.paper → rol)
     MuiDialog: {
       styleOverrides: {
-        paper: { borderRadius: borderRadius.lg, boxShadow: shadows.premium },
+        paper: { borderRadius: borderRadius.lg, boxShadow: elevationRoles.overlay },
       },
     },
 
@@ -867,7 +873,7 @@ const themeOptions: ThemeOptions = {
         thumb: {
           width: 18,
           height: 18,
-          boxShadow: shadows.sm,
+          boxShadow: elevationRoles.resting,
           backgroundColor: `var(--cei-bg-raised, ${brandColors.background.paper})`,
         },
         track: {
@@ -1082,7 +1088,7 @@ const gaiaCompatOptions: ThemeOptions = {
         },
       },
     },
-    dark: { palette: darkPalette },
+    dark: { palette: darkPalette, overlays: darkOverlays },
   },
 };
 

@@ -8,6 +8,13 @@ Ver la política de versionado y deprecación en [CONTRIBUTING.md](./CONTRIBUTIN
 
 ## [Unreleased]
 
+### Fixed
+
+- **En oscuro, ninguna superficie de MUI se aclara.** MUI pintaba cada `Paper` con elevación con un degradado blanco que crecía con ella: del 5 % en una tarjeta al 14,5 % en un cajón y al 16,5 % en un diálogo, sobre el `--cei-bg-raised` que pide el sistema. El tema fija los 25 velos del esquema oscuro en `none` (también en `GaiaCompatTheme`), y la superficie queda en su token.
+- **Las sombras de MUI voltean con el tema.** Eran las de claro (`0 1px 3px rgba(15, 23, 42, 0.05)` y sus hermanas), y en oscuro no se veían. Cada elevación de MUI va ahora al rol de elevación que le toca por su función, con el valor de claro como respaldo: de 1 a 3, `--cei-elevation-1` (reposo); de 4 a 12, `--cei-elevation-2` (flotante); de 13 a 24, `--cei-elevation-3` (overlay). En claro, las elevaciones 1, 4 y 8 quedan igual; las que no tenían sombra la ganan, y los cajones y los diálogos pasan de `premium` a la de overlay.
+- **El papel del diálogo usa el rol de overlay**, y los once estilos de componentes que usaban la sombra cruda `sm` (las etiquetas de los botones de icono, los estados de hover, el pulgar del interruptor) usan `--cei-elevation-1`, que en claro vale lo mismo.
+- `shadows` sigue exportando las sombras crudas con los mismos valores. Una prueba fija los velos, el reparto por roles y que ningún componente use la cruda fuera de su rol.
+
 ## [0.40.0]
 
 ### Added
