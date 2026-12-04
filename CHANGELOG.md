@@ -8,6 +8,8 @@ Ver la política de versionado y deprecación en [CONTRIBUTING.md](./CONTRIBUTIN
 
 ## [Unreleased]
 
+## [0.40.1]
+
 ### Fixed
 
 - **En oscuro, ninguna superficie de MUI se aclara.** MUI pintaba cada `Paper` con elevación con un degradado blanco que crecía con ella: del 5 % en una tarjeta al 14,5 % en un cajón y al 16,5 % en un diálogo, sobre el `--cei-bg-raised` que pide el sistema. El tema fija los 25 velos del esquema oscuro en `none` (también en `GaiaCompatTheme`), y la superficie queda en su token.
@@ -382,7 +384,8 @@ La única forma que no distingue las dos puertas es `sx={{ typography: 'body2' }
 > Historial consolidado: las versiones previas a `0.13.0` se agrupan por hitos.
 > A partir de aquí, cada versión se documenta individualmente bajo `[Unreleased]`.
 
-[Unreleased]: https://github.com/ceicol/theme-ceicol/compare/v0.40.0...HEAD
+[Unreleased]: https://github.com/ceicol/theme-ceicol/compare/v0.40.1...HEAD
+[0.40.1]: https://github.com/ceicol/theme-ceicol/compare/v0.40.0...v0.40.1
 [0.40.0]: https://github.com/ceicol/theme-ceicol/compare/v0.39.1...v0.40.0
 [0.39.1]: https://github.com/ceicol/theme-ceicol/compare/v0.39.0...v0.39.1
 [0.39.0]: https://github.com/ceicol/theme-ceicol/compare/v0.38.0...v0.39.0
