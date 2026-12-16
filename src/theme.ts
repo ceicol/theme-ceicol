@@ -1002,13 +1002,14 @@ const themeOptions: ThemeOptions = {
       },
     },
 
-    // Tabla de datos — texto y bordes por rol
+    // Tabla de datos — fondo, texto y bordes por rol
     MuiTableCell: {
       styleOverrides: {
         head: {
           fontWeight: 700,
           color: `var(--cei-fg-strong, ${brandColors.text.heading})`,
-          borderBottom: `2px solid var(--cei-line-strong, ${brandColors.border.medium})`,
+          backgroundColor: `var(--cei-bg-table-head, color-mix(in srgb, ${brandColors.text.body} 5%, ${brandColors.background.paper}))`,
+          borderBottom: `1px solid var(--cei-line, ${brandColors.border.light})`,
         },
         root: { borderBottom: `1px solid var(--cei-line, ${brandColors.border.light})` },
       },

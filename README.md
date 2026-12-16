@@ -361,6 +361,7 @@ Para evitar el parpadeo (FOUC), fija el atributo con un script inline en el `<he
 | `--cei-bg` | Fondo de página | sí |
 | `--cei-bg-raised` | Tarjetas, superficies elevadas | sí |
 | `--cei-bg-sunken` | Secciones alternadas | sí |
+| `--cei-bg-table-head` | Cabecera de tabla: un 5 % de `--cei-fg` sobre `--cei-bg-raised` | sí |
 | `--cei-bg-inverse` | Banners / secciones oscuras | no (estable) |
 | `--cei-bg-footer` | Footer | sí |
 | `--cei-fg` | Texto de cuerpo | sí |
@@ -698,7 +699,7 @@ Avatar: `--sm`, `--lg`. Skeleton: `--text`, `--circle`.
 </table>
 ```
 
-Toast: `--success`, `--warning`, `--error`, `--info`. Tabs/paginación: estado activo con `--active`. Stepper: `--active`, `--done` y `--error`; el tramo que sigue a un paso hecho va en marca, y en React `<Stepper>` pinta lo mismo.
+Tabla: la cabecera va sobre `--cei-bg-table-head`, con un borde de 1 px `--cei-line`, y la cabecera de `<TableCell>` pinta lo mismo; si una librería pinta su propia cabecera, se le da ese rol. Toast: `--success`, `--warning`, `--error`, `--info`. Tabs/paginación: estado activo con `--active`. Stepper: `--active`, `--done` y `--error`; el tramo que sigue a un paso hecho va en marca, y en React `<Stepper>` pinta lo mismo.
 
 ## Ilustraciones de estado
 

@@ -8,6 +8,14 @@ Ver la política de versionado y deprecación en [CONTRIBUTING.md](./CONTRIBUTIN
 
 ## [Unreleased]
 
+### Added
+
+- **`--cei-bg-table-head`: el fondo de la cabecera de tabla.** Un 5 % de `--cei-fg` sobre `--cei-bg-raised`, la superficie de la tabla. Sale de dos roles, así que voltea con el tema y casa con la tarjeta en los dos: en claro vale `#f5f6f6` y en oscuro `#16303a`. El texto de la cabecera (`--cei-fg-strong`) da 16,49:1 y 13,83:1, y sus iconos (`--cei-fg-muted`), 4,40:1 y 5,40:1.
+
+### Changed
+
+- **La cabecera de tabla lleva ese fondo y un borde de 1 px `--cei-line`**, en `.cei-table th` y en la cabecera de `MuiTableCell`. Antes no tenía fondo y su borde era de 2 px `--cei-line-strong`, que con fondo la recarga. Quien pintaba la cabecera por su cuenta puede quitar ese estilo y usar el rol.
+
 ## [0.40.1]
 
 ### Fixed
