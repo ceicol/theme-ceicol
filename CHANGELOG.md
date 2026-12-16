@@ -8,6 +8,8 @@ Ver la política de versionado y deprecación en [CONTRIBUTING.md](./CONTRIBUTIN
 
 ## [Unreleased]
 
+## [0.41.1]
+
 ### Fixed
 
 - **El fondo de cabecera de tabla, solo en la cabecera.** En 0.41.0, `.cei-table th` lo pintaba también en las celdas `<th scope="row">` del cuerpo, que encabezan su fila: la primera columna de una tabla así salía con el fondo de la cabecera. Pasa a `.cei-table thead th`; la cabecera de `MuiTableCell` ya lo hacía bien, porque una celda de fila en el cuerpo lleva la variante de cuerpo.
@@ -398,7 +400,8 @@ La única forma que no distingue las dos puertas es `sx={{ typography: 'body2' }
 > Historial consolidado: las versiones previas a `0.13.0` se agrupan por hitos.
 > A partir de aquí, cada versión se documenta individualmente bajo `[Unreleased]`.
 
-[Unreleased]: https://github.com/ceicol/theme-ceicol/compare/v0.41.0...HEAD
+[Unreleased]: https://github.com/ceicol/theme-ceicol/compare/v0.41.1...HEAD
+[0.41.1]: https://github.com/ceicol/theme-ceicol/compare/v0.41.0...v0.41.1
 [0.41.0]: https://github.com/ceicol/theme-ceicol/compare/v0.40.1...v0.41.0
 [0.40.1]: https://github.com/ceicol/theme-ceicol/compare/v0.40.0...v0.40.1
 [0.40.0]: https://github.com/ceicol/theme-ceicol/compare/v0.39.1...v0.40.0
