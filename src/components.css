@@ -674,8 +674,11 @@
   padding: var(--cei-space-sm) var(--cei-space-md);
   font-weight: 700;
   color: var(--cei-fg-strong, var(--cei-text-heading));
-  background: var(--cei-bg-table-head, color-mix(in srgb, var(--cei-text-body) 5%, var(--cei-background-paper)));
   border-bottom: 1px solid var(--cei-line, var(--cei-border-light));
+}
+/* Solo la cabecera: un <th scope="row"> del cuerpo encabeza su fila y se queda sin fondo, como en MUI. */
+.cei-table thead th {
+  background: var(--cei-bg-table-head, color-mix(in srgb, var(--cei-text-body) 5%, var(--cei-background-paper)));
 }
 .cei-table td {
   padding: var(--cei-space-sm) var(--cei-space-md);

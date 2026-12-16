@@ -43,10 +43,19 @@ describe.each([
 
 describe('la cabecera de .cei-table', () => {
   const css = readFileSync(resolve(process.cwd(), 'src/components.css'), 'utf8');
-  const reglaTh = css.match(/\.cei-table th \{([^}]*)\}/)?.[1] ?? '';
+  const regla = (selector: string) =>
+    css.match(new RegExp(`${selector.replace(/\./g, '\\.')} \\{([^}]*)\\}`))?.[1] ?? '';
+  const reglaTh = regla('.cei-table th');
+  const reglaCabecera = regla('.cei-table thead th');
 
-  it('pinta el fondo con el rol, como la de MUI', () => {
-    expect(reglaTh).toMatch(/background: var\(--cei-bg-table-head, color-mix\(in srgb, var\(--cei-text-body\) 5%, var\(--cei-background-paper\)\)\);/);
+  it('pinta el fondo con el rol en las celdas de la cabecera, como la de MUI', () => {
+    expect(reglaCabecera).toMatch(/background: var\(--cei-bg-table-head, color-mix\(in srgb, var\(--cei-text-body\) 5%, var\(--cei-background-paper\)\)\);/);
+  });
+
+  // Una celda `<th scope="row">` encabeza su fila dentro del cuerpo: es cuerpo, no cabecera,
+  // y en MUI tampoco lleva el fondo (su variante es la de cuerpo).
+  it('no pinta ese fondo en las celdas que encabezan una fila del cuerpo', () => {
+    expect(reglaTh).not.toMatch(/background/);
   });
 
   it('separa la cabecera de las filas con 1 px de --cei-line, como la de MUI', () => {

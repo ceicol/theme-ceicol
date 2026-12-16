@@ -8,6 +8,10 @@ Ver la política de versionado y deprecación en [CONTRIBUTING.md](./CONTRIBUTIN
 
 ## [Unreleased]
 
+### Fixed
+
+- **El fondo de cabecera de tabla, solo en la cabecera.** En 0.41.0, `.cei-table th` lo pintaba también en las celdas `<th scope="row">` del cuerpo, que encabezan su fila: la primera columna de una tabla así salía con el fondo de la cabecera. Pasa a `.cei-table thead th`; la cabecera de `MuiTableCell` ya lo hacía bien, porque una celda de fila en el cuerpo lleva la variante de cuerpo.
+
 ## [0.41.0]
 
 ### Added
