@@ -674,7 +674,8 @@
   padding: var(--cei-space-sm) var(--cei-space-md);
   font-weight: 700;
   color: var(--cei-fg-strong, var(--cei-text-heading));
-  border-bottom: 2px solid var(--cei-line-strong, var(--cei-border-medium));
+  background: var(--cei-bg-table-head, color-mix(in srgb, var(--cei-text-body) 5%, var(--cei-background-paper)));
+  border-bottom: 1px solid var(--cei-line, var(--cei-border-light));
 }
 .cei-table td {
   padding: var(--cei-space-sm) var(--cei-space-md);

@@ -30,6 +30,10 @@ export const semanticRoles: SemanticGroup[] = [
       bg: { light: 'var(--cei-background-default)', dark: 'var(--cei-surface-deep)', comment: 'fondo de página' },
       'bg-raised': { light: 'var(--cei-background-paper)', dark: 'var(--cei-surface-brand)', comment: 'tarjetas, formularios' },
       'bg-sunken': { light: 'var(--cei-background-subtle)', dark: 'var(--cei-surface-slate)', comment: 'secciones alternadas' },
+      // Sale de la superficie de la tabla y del texto, así que voltea con ellos y casa con la
+      // tarjeta en los dos temas. No es `bg-sunken`: ese es el de la fila con el ratón encima,
+      // y en oscuro es pizarra sobre una tarjeta teal.
+      'bg-table-head': { light: 'color-mix(in srgb, var(--cei-fg) 5%, var(--cei-bg-raised))', comment: 'cabecera de tabla' },
       'bg-inverse': { light: 'var(--cei-contrast)', comment: 'banners: estable en ambos temas' },
       'bg-footer': { light: 'var(--cei-contrast)', dark: 'var(--cei-surface-deep)', comment: 'footer' },
       'bg-glass-soft': { light: 'color-mix(in srgb, var(--cei-bg-raised) 55%, transparent)', comment: 'vidrio translúcido suave' },
