@@ -8,6 +8,8 @@ Ver la política de versionado y deprecación en [CONTRIBUTING.md](./CONTRIBUTIN
 
 ## [Unreleased]
 
+## [0.41.0]
+
 ### Added
 
 - **`--cei-bg-table-head`: el fondo de la cabecera de tabla.** Un 5 % de `--cei-fg` sobre `--cei-bg-raised`, la superficie de la tabla. Sale de dos roles, así que voltea con el tema y casa con la tarjeta en los dos: en claro vale `#f5f6f6` y en oscuro `#16303a`. El texto de la cabecera (`--cei-fg-strong`) da 16,49:1 y 13,83:1, y sus iconos (`--cei-fg-muted`), 4,40:1 y 5,40:1.
@@ -392,7 +394,8 @@ La única forma que no distingue las dos puertas es `sx={{ typography: 'body2' }
 > Historial consolidado: las versiones previas a `0.13.0` se agrupan por hitos.
 > A partir de aquí, cada versión se documenta individualmente bajo `[Unreleased]`.
 
-[Unreleased]: https://github.com/ceicol/theme-ceicol/compare/v0.40.1...HEAD
+[Unreleased]: https://github.com/ceicol/theme-ceicol/compare/v0.41.0...HEAD
+[0.41.0]: https://github.com/ceicol/theme-ceicol/compare/v0.40.1...v0.41.0
 [0.40.1]: https://github.com/ceicol/theme-ceicol/compare/v0.40.0...v0.40.1
 [0.40.0]: https://github.com/ceicol/theme-ceicol/compare/v0.39.1...v0.40.0
 [0.39.1]: https://github.com/ceicol/theme-ceicol/compare/v0.39.0...v0.39.1
